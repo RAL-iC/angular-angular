@@ -1,0 +1,127 @@
+/* PRISM Standards Intelligence — global styles & design tokens */
+
+:root {
+  /* Color palette (image 1 — design system reference) */
+  --color-primary: #5B21B6;
+  --color-primary-hover: #4C1D95;
+  --color-primary-pressed: #3B0F7E;
+  --color-primary-soft: #EDE9FE;
+
+  --color-success: #16A34A;
+  --color-success-soft: #DCFCE7;
+
+  --color-high-risk: #DC2626;
+  --color-high-risk-soft: #FEE2E2;
+
+  --color-warning: #D97706;
+  --color-warning-soft: #FEF3C7;
+
+  --color-neutral: #475569;
+  --color-neutral-soft: #F1F5F9;
+  --color-neutral-strong: #0F172A;
+
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-sidebar: #0F172A;
+  --color-sidebar-active: #1E293B;
+  --color-sidebar-text: #94A3B8;
+  --color-sidebar-text-active: #FFFFFF;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --fs-h1: 24px;
+  --fs-h2: 18px;
+  --fs-body: 14px;
+  --fs-caption: 12px;
+  --fs-display: 32px;
+
+  /* 8-pt spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* Radius */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-xl: 14px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--color-neutral-strong);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-neutral-strong);
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+/* Utility helpers used in several places */
+.kbd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+}
+
+.muted {
+  color: var(--color-neutral);
+}
+
+.section-label {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-neutral);
+}
+
+/* Focus ring — accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
