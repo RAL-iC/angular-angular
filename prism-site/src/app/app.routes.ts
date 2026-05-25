@@ -29,6 +29,14 @@ export const routes: Routes = [
           ),
         title: 'Simple List · PRISM',
       },
+      {
+        path: 'contact-sheet',
+        loadComponent: () =>
+          import('./pages/contact-sheet/contact-sheet').then(
+            (m) => m.ContactSheetPage,
+          ),
+        title: 'Contact Sheet · PRISM',
+      },
     ],
   },
   { path: '**', redirectTo: 'library' },

@@ -156,6 +156,7 @@ export class SidebarComponent {
     { label: 'All Standards', icon: 'grid', route: '/library' },
     { label: 'Card Variants', icon: 'sitemap', route: '/card-variants' },
     { label: 'Simple List', icon: 'list', route: '/simple-list' },
+    { label: 'Contact Sheet', icon: 'grid', route: '/contact-sheet' },
     { label: 'My Scope', icon: 'target', inert: true },
     { label: 'Watchlist', icon: 'eye', inert: true },
     { label: 'Projects', icon: 'folder', inert: true },
