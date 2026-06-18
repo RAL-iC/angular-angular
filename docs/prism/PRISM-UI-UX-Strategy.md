@@ -26,6 +26,13 @@ PRISM closes that loop: capture once in the field, review and finish in the
 office, deliver to the client — with the data structured and connected the
 whole way through.
 
+**Brand context.** PRISM is a **sub-brand of MetroSpec** — MetroSpec's
+inspection document-management system; this strategy covers its field-capture
+front end. Per the *MetroSpec Brand Identity System* (DOC-MS-2026.04, v1.2),
+MetroSpec is always the parent mark and "PRISM" appears as the system name, never
+as a standalone external brand. All PRISM UI inherits the MetroSpec brand tokens
+directly — see **§10**.
+
 **Scope of this document.** This covers UX strategy: who PRISM serves, the core
 flows, how information is organized across three platform contexts (mobile,
 responsive web, desktop), the principles that should govern field capture, a
@@ -339,26 +346,58 @@ Platform applicability: **M** = mobile/field, **R** = responsive web,
 
 ## 10. Design System Direction
 
-A full visual system / Figma library is a follow-up; this sets the direction so
-design can start coherently.
+PRISM does **not** invent its own visual language — it inherits the *MetroSpec
+Brand Identity System* (DOC-MS-2026.04, v1.2). The tokens below are taken from
+that system; the wireframes in `docs/prism/wireframes.svg` already use them.
 
-- **Tokens:** define color, typography, spacing, radius, and elevation as tokens
-  from day one so mobile and desktop stay consistent and theming is cheap.
-- **Color:** a calm, professional neutral base + one brand accent; a
-  **high-contrast palette** validated for **outdoor/sunlight legibility** on the
-  field surface; semantic colors for the sync-state vocabulary (§9).
-- **Typography:** one humanist sans family; larger base size and line-height on
-  mobile for glanceability; tabular figures for measurements.
-- **Density modes:** **Comfortable** (touch/mobile — generous spacing, ≥44px
-  targets) and **Compact** (desktop/office — denser tables and panes). Same
-  components, different density tokens.
-- **Starter component list:** app bar / bottom nav / sidebar, status chip,
-  stepper & numeric input, segmented control, photo thumbnail + annotation
-  canvas, record card, data table (sortable/filterable), multi-pane layout,
-  map panel, empty/error/offline state, toast/notification, modal/confirm,
-  form field set.
-- **Follow-up:** a Figma design system can be generated from this direction (the
-  Figma MCP server is available in this environment) — see §14.
+**Color tokens (from the brand system):**
+- **Operational Black** `#0A0A0A` — dark surfaces, headers, field app chrome
+- **Signal Green** `#007A32` — accent / active / primary actions (WCAG AA, 5.5:1)
+- **Titanium Dark** `#333333` — primary body text
+- **Instrument Grey** `#555555` / **Grey Dim** `#767676` — secondary text & labels
+- **Depth Green** `#005C25` — tertiary / pressed
+- **Surface Light** `#F4F4F4` — cards & panels · **Paper** `#FFFFFF` — base
+- **Signal Green tints** (80→10: `#33945B #66AE83 #99C7AC #CCE1D6 #E5F0EB`) —
+  hover (80), focus/pressed (60), disabled (40), backgrounds & dividers (20–10)
+- **Danger** `#B3261E` — errors/conflicts · **Warning** `#B98900` on `#FFF8E5`
+
+**Sync-state vocabulary mapped to brand color** (replaces the earlier generic
+palette — no off-brand blue):
+
+| State | Background | Text |
+| --- | --- | --- |
+| Draft | Grey-10 `#EEEEEE` | Grey Dim `#767676` |
+| Pending | Warning `#FFF8E5` | `#B98900` |
+| Syncing | Green-20 `#CCE1D6` | Depth Green `#005C25` |
+| Synced | Green-10 `#E5F0EB` | Signal Green `#007A32` |
+| Conflict / Failed | `#F7E0DE` | Danger `#B3261E` |
+
+**Typography (brand type system):**
+- **Big Shoulders Display** — headings, hero/KPI numerics, all-caps labels
+  (display only — never body copy)
+- **Geist Mono** — record/document IDs, technical labels, captions, status chips
+- **Jura** — long-form body and supporting copy (max line length ~75ch)
+- Use the brand's documented fallback stacks.
+
+**Iconography:** the **MetroSpec crosshair** is the PWA/app icon and watermark;
+flat variant below 32px, SVG above 256px. It is the only sanctioned lockup
+substitute below 96px (brand §07).
+
+**Density modes:** **Comfortable** (touch/field — generous spacing, ≥44px
+targets) and **Compact** (desktop/office — denser tables/panes) — spacing tokens
+layered over the shared brand palette.
+
+**Starter component list:** app bar / bottom nav / sidebar, status chip, stepper
+& numeric input, segmented control, photo thumbnail + annotation canvas, record
+card, data table (sortable/filterable), multi-pane layout, map panel,
+empty/error/offline state, toast/notification, modal/confirm, form field set.
+
+**Accessibility note:** the brand palette is already WCAG-graded (brand §04) —
+Signal Green AA, the dark/grey text colors AAA — so building on these tokens
+satisfies §11 contrast targets by default.
+
+**Follow-up:** a Figma library can be generated directly from these brand tokens
+(the Figma MCP server is available in this environment) — see §14.
 
 ---
 
