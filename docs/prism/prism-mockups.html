@@ -58,9 +58,10 @@ section{padding:62px 0;border-bottom:1px solid var(--hair);}
 .sec-head p{margin:0;color:var(--onlight-dim);font-size:13px;max-width:42ch;}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
-.reveal.in{opacity:1;transform:none;}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+.reveal{opacity:1;transform:none;}
+html.has-js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+html.has-js .reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){html.has-js .reveal{opacity:1;transform:none;transition:none;}}
 
 /* ---------- device: phone ---------- */
 .phones{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;}
@@ -537,13 +538,18 @@ footer{padding:34px 0 60px;}
 
 <script>
   (function(){
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in');});
-      return;
-    }
+    var root = document.documentElement;
+    var els = [].slice.call(document.querySelectorAll('.reveal'));
+    function showAll(){ els.forEach(function(e){ e.classList.add('in'); }); }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Progressive enhancement: only opt into the hidden state once JS is confirmed running.
+    root.classList.add('has-js');
+    if (reduce || !('IntersectionObserver' in window)) { showAll(); return; }
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, {threshold:0.12});
-    document.querySelectorAll('.reveal').forEach(function(e){io.observe(e);});
+    }, {threshold:0.08, rootMargin:'0px 0px -5% 0px'});
+    els.forEach(function(e){ io.observe(e); });
+    // Safety net — content must never stay hidden even if the observer misbehaves.
+    setTimeout(showAll, 1600);
   })();
 </script>
